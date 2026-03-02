@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Duluti Node</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <style>
+       
+    /* Apply to the entire page content */
+    body {
+        opacity: 0;
+        background: #14121c;
+        color: #EAEAF0;
+        font-family: 'Segoe UI', sans-serif;
+        margin: 0;
+        padding: 0;
+        transition: opacity 1s ease, background 1s ease;
+    }
+
+    /* Optional: subtle moving gradient / glow */
+    body::before {
+        content: "";
+        position: fixed;
+        inset: 0;
+        background: radial-gradient(circle at 30% 30%, rgba(157,124,255,0.08), transparent 40%),
+                    radial-gradient(circle at 70% 70%, rgba(255,77,166,0.05), transparent 40%);
+        opacity: 0;
+        transition: opacity 1s ease;
+        z-index: -1;
+}
+    .app-layout {
+            background: #14121c;
+            color: #EAEAF0;
+            padding-top: 120px; /* space for fixed navbar */
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', sans-serif;
+        }
+
+        /* ================= NAVBAR ================= */
+
+        .navbar {
+            position: fixed;
+            top: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 92%;
+            max-width: 1400px;
+            padding: 12px 25px;
+
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+
+            background: rgba(28, 26, 39, 0.65);
+            backdrop-filter: blur(12px);
+            border-radius: 18px;
+            border: 1px solid rgba(157,124,255,0.25);
+
+            box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+
+            animation: floatNav 4s ease-in-out infinite alternate;
+            z-index: 1000;
+        }
+
+        @keyframes floatNav {
+            from { transform: translateX(-50%) translateY(0); }
+            to { transform: translateX(-50%) translateY(-4px); }
+        }
+
+        .brand {
+            font-style: italic;
+            font-family: "Georgia", serif;
+            font-size: 20px;
+            letter-spacing: 2px;
+            text-decoration: none;
+            color: #C792EA;
+        }
+
+        .nav-center {
+            flex: 1;
+            margin: 0 40px;
+        }
+
+        .nav-center input {
+            width: 100%;
+            padding: 10px 18px;
+            border-radius: 30px;
+            border: none;
+            outline: none;
+            background: #2a2738;
+            color: #EAEAF0;
+            font-size: 14px;
+        }
+
+        .nav-right {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #9D7CFF, #FF4DA6);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            text-decoration: none;
+            color: #14121c;
+            font-size: 14px;
+            transition: 0.3s;
+        }
+
+        .avatar:hover {
+            transform: scale(1.1);
+        }
+
+        .dropdown {
+            position: relative;
+        }
+
+        .dropdown-btn {
+            background: none;
+            border: none;
+            color: #C792EA;
+            font-size: 20px;
+            cursor: pointer;
+        }
+
+        .dropdown-content {
+            
+            display: none;
+            
+        }
+      
+
+        .dropdown-content.show {
+            display: block;
+            position: absolute;
+            right: 0;
+            top: 45px;
+            background: #1c1a27;
+            padding: 10px 0;
+            min-width: 120px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.4);
+        }
+
+        .dropdown-content a {
+            display: block;
+            padding: 8px 15px;
+            text-decoration: none;
+            color: #EAEAF0;
+            font-size: 14px;
+        }
+
+        .dropdown-content a:hover {
+            background: rgba(157,124,255,0.15);
+        }
+
+        .dropdown:hover .dropdown-content {
+            display: block;
+        }
+
+        /* ================= CONTENT AREA ================= */
+
+        .content {
+            width: 92%;
+            max-width: 1400px;
+            margin: auto;
+        }
+   
+
+
+    .site-footer {
+        width: 100%;
+        text-align: center;
+        padding: 15px 0;
+        background: rgba(28,26,39,0.65);
+        color: #C792EA;
+        backdrop-filter: blur(12px);
+        border-top: 1px solid rgba(157,124,255,0.25);
+        font-size: 0.9em;
+        position: relative; /* stays at page bottom if content is taller */
+        margin-top: 50px;
+    }
+
+    /* Optional: make it sticky at the bottom if page is short */
+    html, body {
+        min-height: 100%;
+        display: flex;
+        flex-direction: column;
+    }
+    .content {
+        flex: 1;
+    }
+
+    </style>
+    <script>
+document.addEventListener("DOMContentLoaded", () => {
+    // Fade in the page
+    document.body.style.opacity = 1;
+    document.body.style.background = "#14121c"; // optional if you want smooth background
+    document.body.querySelector('::before')?.style && (document.body.style.opacity = 1);
+});
+    
+    // Update year automatically
+    document.getElementById('currentYear').textContent = new Date().getFullYear();
+</script>
+</head>
+
+<body>
+    <div class="app-layout"></div>
+
+    {% if request.user.is_authenticated %}
+    <nav class="navbar">
+        <div class="nav-left">
+            <a href="{% url 'gallery' %}" class="brand">Duluti Node</a>
+        </div>
+
+        <div class="nav-center">
+            <input type="text" placeholder="Search memories...">
+        </div>
+
+        <div class="nav-right">
+           <a href="{% url 'my_profile' %}" class="avatar">
+                {{ request.user.username|first }}{{ request.user.username|last }}
+            </a>
+
+           <div class="dropdown">
+            <button class="dropdown-btn" onclick="toggleDropdown(event)">⋮</button>
+            <div class="dropdown-content" id="dropdownMenu">
+                    <form method="post" action="{% url 'logout' %}">
+                        {% csrf_token %}
+                        <button type="submit" style="width:100%; padding:8px 15px; border:none; background:rgba(157,124,255,0.15); color:#EAEAF0; border-radius:8px; cursor:pointer;">Logout</button>
+                    </form>
+                    <a href="{% url 'chat' %}" style="display:block; padding:8px 15px; color:#EAEAF0; text-decoration:none;">Chat</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+    {% endif %}
+
+    <div class="content">
+        {% block content %}
+        {% endblock %}
+    </div>
+    <!-- Add at the bottom of <body> in base.html, just before </body> -->
+<footer class="site-footer">
+    <p>© <span id="currentYear"></span> Duluti Hackers. All rights reserved.</p>
+</footer>
+
+
+</bodydiv>
+</body>
+</html>

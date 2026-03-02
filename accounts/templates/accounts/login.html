@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Login | Duluti</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', sans-serif;
+        }
+
+        body {
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: radial-gradient(circle at 20% 30%, rgba(157,124,255,0.08), transparent 40%),
+                        radial-gradient(circle at 80% 70%, rgba(255,77,166,0.05), transparent 40%),
+                        #14121c;
+            color: #EAEAF0;
+        }
+        /* INTRO SCREEN */
+
+#intro-screen {
+    position: fixed;
+    inset: 0;
+    background: #14121c;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 9999;
+    transition: opacity 0.8s ease, visibility 0.8s ease;
+}
+
+.intro-text {
+    text-align: center;
+    animation: introFade 1.5s ease-in-out;
+}
+
+.intro-title {
+    font-size: 42px;
+    letter-spacing: 4px;
+    color: #9D7CFF;
+    margin-bottom: 10px;
+}
+
+.intro-sub {
+    font-size: 18px;
+    color: #FF4DA6;
+    letter-spacing: 2px;
+}
+
+@keyframes introFade {
+    0% { opacity: 0; transform: translateY(20px); }
+    100% { opacity: 1; transform: translateY(0); }
+}
+
+.fade-out {
+    opacity: 0;
+    visibility: hidden;
+}
+
+/* Hide login initially */
+.login-container {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+}
+
+.show-login {
+    opacity: 1 !important;
+    transform: translateY(0) !important;
+}
+
+        .login-container {
+            width: 100%;
+            max-width: 420px;
+            padding: 50px 40px;
+            border-radius: 20px;
+            background: #1c1a27;
+            border: 1px solid rgba(157,124,255,0.6);
+            box-shadow: 0 0 40px rgba(157,124,255,0.35);
+            position: relative;
+            animation: fadeIn 0.6s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(15px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .logo {
+            text-align: center;
+            font-size: 26px;
+            font-weight: bold;
+            letter-spacing: 3px;
+            margin-bottom: 15px;
+            color: #9D7CFF;
+        }
+
+        h2 {
+            text-align: center;
+            margin-bottom: 30px;
+            font-weight: 500;
+            color: #C792EA;
+        }
+
+        form p {
+            margin-bottom: 20px;
+        }
+
+        input {
+            width: 100%;
+            padding: 14px 15px;
+            border-radius: 12px;
+            border: none;
+            background: #2a2738;
+            color: #EAEAF0;
+            font-size: 14px;
+            outline: none;
+            transition: 0.3s;
+        }
+
+        input:focus {
+            box-shadow: 0 0 0 2px #9D7CFF;
+        }
+
+        button {
+            width: 100%;
+            padding: 14px;
+            border-radius: 14px;
+            border: none;
+            margin-top: 10px;
+            background: linear-gradient(135deg, #9D7CFF, #5f3dc4);
+            color: #14121c;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.4);
+        }
+
+        .errorlist {
+            list-style: none;
+            margin-bottom: 15px;
+            padding: 10px;
+            background: rgba(255,77,166,0.15);
+            border: 1px solid rgba(255,77,166,0.4);
+            border-radius: 10px;
+            color: #FF4DA6;
+            font-size: 14px;
+        }
+
+        .messages {
+            list-style: none;
+            margin-bottom: 15px;
+        }
+
+        .messages li {
+            padding: 10px;
+            border-radius: 10px;
+            margin-bottom: 10px;
+            font-size: 14px;
+        }
+
+        .messages li.error {
+            background: rgba(255,77,166,0.15);
+            border: 1px solid rgba(255,77,166,0.4);
+            color: #FF4DA6;
+        }
+
+        .messages li.success {
+            background: rgba(157,124,255,0.15);
+            border: 1px solid rgba(157,124,255,0.4);
+            color: #9D7CFF;
+        }
+
+        .extra-links {
+            text-align: center;
+            margin-top: 20px;
+            font-size: 0.9em;
+            color: #aaa;
+        }
+
+        .extra-links a {
+            color: #C792EA;
+            text-decoration: none;
+        }
+
+        .extra-links a:hover {
+            text-decoration: underline;
+        }
+
+        /* subtle glow animation */
+        .login-container::before {
+            content: "";
+            position: absolute;
+            inset: -2px;
+            border-radius: 22px;
+            background: linear-gradient(45deg, #9D7CFF, #FF4DA6, #9D7CFF);
+            z-index: -1;
+            filter: blur(25px);
+            opacity: 0.2;
+        }
+    </style>
+</head>
+<body>
+
+<!-- Intro Screen -->
+<div id="intro-screen">
+    <div class="intro-text">
+        <div class="intro-title">Duluti Node</div>
+        <div class="intro-sub">Private Space</div>
+    </div>
+</div>
+
+<!-- Login Container -->
+<div class="login-container" id="loginBox">
+    <div class="logo">DULUTI Node</div>
+    <h2>Welcome Back</h2>
+
+    {% if messages %}
+        <ul class="messages">
+            {% for message in messages %}
+                <li class="{{ message.tags }}">{{ message }}</li>
+            {% endfor %}
+        </ul>
+    {% endif %}
+
+    <form method="POST">
+        {% csrf_token %}
+        {{ form.non_field_errors }}
+
+        <p>
+            {{ form.username }}
+            {{ form.username.errors }}
+        </p>
+
+        <p>
+            {{ form.password }}
+            {{ form.password.errors }}
+        </p>
+
+        <button type="submit">Login</button>
+    </form>
+
+    <div class="extra-links">
+        No Sign up here
+    </div>
+</div>
+
+<script>
+    window.addEventListener("load", function() {
+        const intro = document.getElementById("intro-screen");
+        const login = document.getElementById("loginBox");
+
+        setTimeout(() => {
+            intro.classList.add("fade-out");
+            login.classList.add("show-login");
+        }, 2200);
+    });
+</script>
+
+</body>
+</html>

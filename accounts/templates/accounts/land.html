@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Duluti Node | Restricted</title>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Inter:wght@300;700&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/scrollreveal"></script>
+
+    <style>
+        :root {
+            --primary: #ff3e3e; /* Aggressive Red for Warning */
+            --accent: #00f2ff;  /* Cyber Blue */
+            --bg: #050505;
+            --text: #ffffff;
+            --glass: rgba(255, 255, 255, 0.02);
+            --border: rgba(255, 0, 0, 0.2);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg);
+            color: var(--text);
+            overflow-x: hidden;
+            background-image:
+                linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.25) 50%),
+                linear-gradient(90deg, rgba(255, 0, 0, 0.05), rgba(0, 255, 0, 0.02), rgba(0, 0, 255, 0.05));
+            background-size: 100% 2px, 3px 100%;
+        }
+
+        /* Glitch Background Effect */
+        .scanline {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(to bottom, transparent, rgba(255, 62, 62, 0.05), transparent);
+            animation: scan 4s linear infinite;
+            pointer-events: none;
+            z-index: 10;
+        }
+
+        @keyframes scan {
+            0% { transform: translateY(-100%); }
+            100% { transform: translateY(100%); }
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            padding: 2rem 10%;
+            border-bottom: 1px solid var(--border);
+            backdrop-filter: blur(5px);
+        }
+
+        .logo {
+            font-family: 'Space Mono', monospace;
+            font-weight: 700;
+            color: var(--primary);
+            text-shadow: 0 0 10px var(--primary);
+        }
+
+        /* Hero Section */
+        .hero {
+            height: 80vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 0 10%;
+        }
+
+        .warning-label {
+            font-family: 'Space Mono', monospace;
+            color: var(--primary);
+            font-size: 0.8rem;
+            letter-spacing: 4px;
+            margin-bottom: 1rem;
+            text-transform: uppercase;
+        }
+
+        .hero h1 {
+            font-size: clamp(2rem, 6vw, 4rem);
+            margin-bottom: 1.5rem;
+            font-family: 'Space Mono', monospace;
+        }
+
+        .hero p {
+            max-width: 700px;
+            font-size: 1.2rem;
+            color: #888;
+            margin-bottom: 2.5rem;
+            font-style: italic;
+        }
+
+        .btn-locked {
+            border: 1px solid var(--primary);
+            color: var(--primary);
+            padding: 1rem 2.5rem;
+            text-decoration: none;
+            font-family: 'Space Mono', monospace;
+            transition: all 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-locked:hover {
+            background: var(--primary);
+            color: white;
+            box-shadow: 0 0 20px var(--primary);
+        }
+
+        /* Grid for "Duluti" Info */
+        .node-info {
+            padding: 5rem 10%;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .status-card {
+            background: var(--glass);
+            padding: 2rem;
+            border-left: 3px solid var(--primary);
+            transition: 0.3s;
+        }
+
+        .status-card:hover {
+            background: rgba(255, 62, 62, 0.05);
+        }
+
+        .status-card h3 {
+            font-family: 'Space Mono', monospace;
+            font-size: 0.9rem;
+            margin-bottom: 0.5rem;
+            color: var(--primary);
+        }
+
+        footer {
+            padding: 4rem;
+            text-align: center;
+            opacity: 0.4;
+            font-family: 'Space Mono', monospace;
+            font-size: 0.7rem;
+        }
+
+        .blink { animation: blinker 1s linear infinite; }
+        @keyframes blinker { 50% { opacity: 0; } }
+    </style>
+</head>
+<body>
+
+    <div class="scanline"></div>
+
+    <nav>
+        <div class="logo">DULUTI_NODE // v.4.0.2</div>
+        <div style="font-family: 'Space Mono'; font-size: 0.8rem;">STATUS: <span class="blink" style="color: var(--primary);">ENCRYPTED</span></div>
+    </nav>
+
+    <section class="hero">
+        <div class="warning-label">[ Unauthorized Access Detected ]</div>
+        <h1>Duluti Node.</h1>
+        <p>"I don't know how you got here buddy, but if you aren't a Duluti, this node ain't yours. Please leave now."</p>
+
+        <div class="controls">
+            <a href="{% url 'login' %}" class="btn-locked">AUTHENTICATE</a>
+        </div>
+    </section>
+
+    <section class="node-info">
+        <div class="status-card">
+            <h3>LOCATION</h3>
+            <p>Hidden Deep Within the Duluti Network.</p>
+        </div>
+        <div class="status-card">
+            <h3>PROTOCOL</h3>
+            <p>End-to-end encrypted node synchronization.</p>
+        </div>
+        <div class="status-card">
+            <h3>MEMBERSHIP</h3>
+            <p>Verified Duluti credentials required for decryption.</p>
+        </div>
+    </section>
+
+    <footer>
+        TERMINAL_ID: DX-992 // NO LOGS RECORDED // EXIT IMMEDIATELY
+    </footer>
+
+    <script>
+        const sr = ScrollReveal({
+            origin: 'top',
+            distance: '20px',
+            duration: 1200,
+            delay: 100,
+            reset: false
+        });
+
+        sr.reveal('.warning-label', { delay: 300 });
+        sr.reveal('h1', { delay: 500 });
+        sr.reveal('p', { delay: 700 });
+        sr.reveal('.controls', { delay: 900 });
+        sr.reveal('.status-card', { interval: 200, origin: 'bottom' });
+    </script>
+</body>
+</html>
