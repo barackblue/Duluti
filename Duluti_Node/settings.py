@@ -10,7 +10,7 @@ SECRET_KEY = os.environ.get('DJANGO_SECRET_KEY', 'dev-secret-key-for-local')
 DEBUG = os.environ.get('DEBUG', 'False') == 'True'
 
 
-ALLOWED_HOSTS = ['https://duluti-1.onrender.com']
+ALLOWED_HOSTS = ['duluti-1.onrender.com']
 
 
 
